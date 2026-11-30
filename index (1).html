@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Cash Wheel 🎄</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1b4332, #081c15);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1em;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh); }
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 215, 0, 0.35);
+      border-radius: 24px;
+      padding: 28px 22px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      font-size: 1.75rem;
+      color: #ffd166;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      color: #d8f3dc;
+      margin-bottom: 12px;
+    }
+    .sync-badge {
+      display: inline-block;
+      background: rgba(45, 106, 79, 0.65);
+      border: 1px solid #52b788;
+      color: #b7e4c7;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .input-group {
+      margin-bottom: 18px;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 2px solid #52b788;
+      background: rgba(255, 255, 255, 0.95);
+      color: #1b4332;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+    }
+    input:disabled {
+      background: rgba(255, 255, 255, 0.5);
+      color: #333;
+      cursor: not-allowed;
+    }
+    .wheel-container {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      margin: 0 auto 22px;
+    }
+    .pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 28px solid #e63946;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
+      z-index: 10;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 6px solid #ffd166;
+      box-shadow: 0 0 25px rgba(255, 209, 102, 0.35);
+      background: #1b4332;
+    }
+    .spin-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffb703, #fb8500);
+      color: #1b1b1b;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(251, 133, 0, 0.4);
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .spin-btn:hover:not(:disabled) { transform: scale(1.02); }
+    .spin-btn:disabled {
+      background: #6c757d;
+      color: #dee2e6;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(214, 40, 40, 0.9), rgba(155, 34, 38, 0.95));
+      border: 2px solid #ffd166;
+      animation: popIn 0.4s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .result-prize {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #ffd166;
+      margin: 6px 0;
+    }
+    .claim-code {
+      display: inline-block;
+      background: rgba(0,0,0,0.35);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.95rem;
+      color: #fff;
+      margin: 6px 0 12px;
+    }
+    .copy-btn {
+      background: #ffd166;
+      color: #1b4332;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+      width: 100%;
+    }
+    .log-section {
+      margin-top: 24px;
+      text-align: left;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 14px;
+    }
+    .log-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffd166;
+      margin-bottom: 8px;
+    }
+    .log-list {
+      list-style: none;
+      font-size: 0.85rem;
+      color: #e9ecef;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+    .del-btn {
+      display: none;
+      background: #e63946;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .admin-unlocked .del-btn { display: inline-block; }
+    .host-toggle {
+      margin-top: 16px;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.82rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .host-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: rgba(0,0,0,0.35);
+      border-radius: 12px;
+      border: 1px solid rgba(255,209,102,0.3);
+    }
+    .host-btn {
+      width: 100%;
+      padding: 9px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn-unlock { background: #52b788; color: #081c15; }
+    .btn-reload { background: #4ea8de; color: #081c15; }
+    .btn-clear { background: #e63946; color: #fff; }
+  </style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+  <h1>🎄 Christmas Cash Wheel</h1>
+  <p class="subtitle" id="greetingText">🎄 Enter your name below to unlock the wheel!</p>
+  <div class="sync-badge" id="syncBadge">⏳ Syncing live prizes...</div>
+
+  <div class="input-group" id="nameInputGroup">
+    <input type="text" id="playerName" placeholder="Enter your Name or Nickname" maxlength="25" />
+  </div>
+
+  <div class="wheel-container">
+    <div class="pointer"></div>
+    <canvas id="wheelCanvas" width="400" height="400"></canvas>
+  </div>
+
+  <button class="spin-btn" id="spinBtn" disabled>🎅 ENTER NAME TO SPIN</button>
+
+  <div class="result-box" id="resultBox">
+    <div style="font-size: 0.95rem; font-weight: 700;">🎉 MERRY CHRISTMAS, <span id="winName"></span>!</div>
+    <div class="result-prize" id="winAmount">₱0</div>
+    <div style="font-size: 0.82rem;">Screenshot this card & send to GC to claim!</div>
+    <div class="claim-code" id="winCode">XMAS-0000</div>
+    <button class="copy-btn" id="copyBtn">📋 Copy Result for Messenger</button>
+  </div>
+
+  <div class="log-section">
+    <div class="log-title">🏆 Winners Log (This Device)</div>
+    <ul class="log-list" id="logList">
+      <li style="color: #adb5bd;">No spins yet on this device.</li>
+    </ul>
+  </div>
+
+  <button class="host-toggle" id="hostToggleBtn">⚙️ Host Controls</button>
+
+  <div class="host-panel" id="hostPanel">
+    <div id="pinBox">
+      <input type="password" id="adminPinInput" placeholder="Enter 4-Digit Admin PIN" maxlength="6" style="padding:8px; font-size:0.9rem; margin-bottom:8px;" />
+      <button class="host-btn btn-unlock" id="verifyPinBtn">Unlock Admin Mode</button>
+    </div>
+    <div id="adminActions" style="display:none;">
+      <div style="font-size:0.82rem; color:#ffd166; margin-bottom:6px; font-weight:700;">✅ Admin Mode Active</div>
+      <button class="host-btn btn-unlock" id="unlockWheelBtn">🔓 Unlock Wheel for Next Spin</button>
+      <button class="host-btn btn-reload" id="reloadPrizesBtn">🔄 Reload Prizes from Sheet</button>
+      <button class="host-btn btn-clear" id="clearLogsBtn">🗑️ Clear All Device Logs</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxzdM0K_8WZj0MWNkwbtSihGiyWJBSFLkobIbjV_s4tIfxnJkCS30b0UpI4IO3h_gV/exec";
+  const ADMIN_PIN = "1225";
+
+  let prizes = [100, 100, 100, 100, 100, 500, 700, 1000];
+  let slices = [];
+  const palette = ["#d62828", "#2d6a4f", "#f77f00", "#1d3557", "#e9c46a", "#2a9d8f", "#e76f51", "#6a4c93"];
+
+  const canvas = document.getElementById("wheelCanvas");
+  const ctx = canvas.getContext("2d");
+  const playerNameInput = document.getElementById("playerName");
+  const spinBtn = document.getElementById("spinBtn");
+  const greetingText = document.getElementById("greetingText");
+  const syncBadge = document.getElementById("syncBadge");
+  const resultBox = document.getElementById("resultBox");
+  const logList = document.getElementById("logList");
+
+  let currentAngle = 0;
+  let isSpinning = false;
+  let isAdmin = false;
+
+  // Snowflakes
+  for (let i = 0; i < 22; i++) {
+    const sf = document.createElement("div");
+    sf.className = "snowflake";
+    sf.textContent = "❄";
+    sf.style.left = Math.random() * 100 + "vw";
+    sf.style.animationDuration = (Math.random() * 4 + 4) + "s";
+    sf.style.opacity = Math.random();
+    sf.style.fontSize = (Math.random() * 10 + 10) + "px";
+    document.body.appendChild(sf);
+  }
+
+  // Build weighted slices: inverse power weighting so big prizes are visibly slim!
+  function buildWeightedSlices(amountList) {
+    const clean = amountList.map(Number).filter(n => !isNaN(n) && n > 0);
+    const maxVal = Math.max(...clean);
+    const rawWeights = clean.map(val => Math.pow(maxVal / val, 1.35));
+    const totalWeight = rawWeights.reduce((a, b) => a + b, 0);
+
+    let start = 0;
+    slices = clean.map((val, idx) => {
+      const arc = (rawWeights[idx] / totalWeight) * (Math.PI * 2);
+      const isJackpot = val === maxVal;
+      const slice = {
+        amount: val,
+        startAngle: start,
+        endAngle: start + arc,
+        arc: arc,
+        color: isJackpot ? "#111827" : palette[idx % palette.length],
+        isJackpot: isJackpot
+      };
+      start += arc;
+      return slice;
+    });
+  }
+
+  function drawWheel() {
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const radius = cx - 8;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(currentAngle);
+
+    slices.forEach((s) => {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius, s.startAngle, s.endAngle);
+      ctx.closePath();
+      ctx.fillStyle = s.color;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#ffd166";
+      ctx.stroke();
+
+      // Label
+      ctx.save();
+      const midAngle = s.startAngle + s.arc / 2;
+      ctx.rotate(midAngle);
+      ctx.textAlign = "right";
+      ctx.fillStyle = s.isJackpot ? "#ffd166" : "#ffffff";
+      const fontSize = s.arc < 0.28 ? 14 : (s.arc < 0.45 ? 17 : 21);
+      ctx.font = `bold ${fontSize}px 'Segoe UI', sans-serif`;
+      ctx.fillText("₱" + s.amount.toLocaleString(), radius - 18, fontSize / 3);
+      ctx.restore();
+    });
+
+    // Center hub
+    ctx.beginPath();
+    ctx.arc(0, 0, 28, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffd166";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#d62828";
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  async function loadPrizesFromSheet() {
+    syncBadge.textContent = "⏳ Syncing live prizes...";
+    try {
+      const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+      const data = await res.json();
+      if (data && Array.isArray(data.prizes) && data.prizes.length >= 2) {
+        prizes = data.prizes.map(Number);
+      }
+      const minP = Math.min(...prizes).toLocaleString();
+      const maxP = Math.max(...prizes).toLocaleString();
+      syncBadge.textContent = `✅ Weighted Prizes Synced (₱${minP} – ₱${maxP})`;
+    } catch (err) {
+      const minP = Math.min(...prizes).toLocaleString();
+      const maxP = Math.max(...prizes).toLocaleString();
+      syncBadge.textContent = `✅ Weighted Wheel Ready (₱${minP} – ₱${maxP})`;
+    }
+    buildWeightedSlices(prizes);
+    drawWheel();
+  }
+
+  function updateButtonState() {
+    const locked = localStorage.getItem("xmas_wheel_locked") === "true";
+    const nameVal = playerNameInput.value.trim();
+
+    if (locked) {
+      playerNameInput.disabled = true;
+      spinBtn.disabled = true;
+      spinBtn.textContent = "🔒 ALREADY SPUN ON THIS DEVICE";
+    } else {
+      playerNameInput.disabled = false;
+      if (nameVal.length > 0) {
+        greetingText.textContent = `🎄 Good luck, ${nameVal}! Tap SPIN below:`;
+        spinBtn.disabled = false;
+        spinBtn.textContent = "🎅 SPIN THE WHEEL!";
+      } else {
+        greetingText.textContent = "🎄 Enter your name below to unlock the wheel!";
+        spinBtn.disabled = true;
+        spinBtn.textContent = "🎅 ENTER NAME TO SPIN";
+      }
+    }
+  }
+
+  playerNameInput.addEventListener("input", updateButtonState);
+
+  function renderLogs() {
+    const logs = JSON.parse(localStorage.getItem("xmas_wheel_logs") || "[]");
+    if (logs.length === 0) {
+      logList.innerHTML = `<li style="color: #adb5bd;">No spins yet on this device.</li>`;
+      return;
+    }
+    logList.innerHTML = logs.map((item, index) => `
+      <li class="log-item">
+        <span><strong>${item.name}</strong> — ₱${Number(item.prize).toLocaleString()} <small style="color:#ffd166;">(${item.code})</small></span>
+        <button class="del-btn" onclick="deleteSingleLog(${index})">✕</button>
+      </li>
+    `).join("");
+  }
+
+  window.deleteSingleLog = function(index) {
+    if (!isAdmin) return;
+    const logs = JSON.parse(localStorage.getItem("xmas_wheel_logs") || "[]");
+    logs.splice(index, 1);
+    localStorage.setItem("xmas_wheel_logs", JSON.stringify(logs));
+    renderLogs();
+  };
+
+  spinBtn.addEventListener("click", () => {
+    if (isSpinning) return;
+    const name = playerNameInput.value.trim();
+    if (!name) return;
+
+    isSpinning = true;
+    spinBtn.disabled = true;
+    playerNameInput.disabled = true;
+    spinBtn.textContent = "🎡 SPINNING...";
+    resultBox.style.display = "none";
+
+    // Pick random final rotation angle (6 to 9 full spins + random offset)
+    const extraSpins = (Math.floor(Math.random() * 4) + 6) * Math.PI * 2;
+    const randomOffset = Math.random() * Math.PI * 2;
+    const targetAngle = currentAngle + extraSpins + randomOffset;
+    const duration = 4500;
+    const startTime = performance.now();
+    const startAngle = currentAngle;
+
+    function animate(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const ease = 1 - Math.pow(1 - progress, 3);
+      currentAngle = startAngle + (targetAngle - startAngle) * ease;
+      drawWheel();
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        isSpinning = false;
+        determineWinner(name);
+      }
+    }
+    requestAnimationFrame(animate);
+  });
+
+  function determineWinner(name) {
+    // Pointer is at top (-PI/2 or 1.5*PI)
+    const twoPi = Math.PI * 2;
+    const normalizedRotation = ((currentAngle % twoPi) + twoPi) % twoPi;
+    const pointerAngle = ((1.5 * Math.PI - normalizedRotation) % twoPi + twoPi) % twoPi;
+
+    let wonSlice = slices[0];
+    for (const s of slices) {
+      if (pointerAngle >= s.startAngle && pointerAngle < s.endAngle) {
+        wonSlice = s;
+        break;
+      }
+    }
+
+    const code = "XMAS-" + Math.floor(1000 + Math.random() * 9000);
+    const prize = wonSlice.amount;
+
+    // Lock device
+    localStorage.setItem("xmas_wheel_locked", "true");
+    updateButtonState();
+
+    // Save local log
+    const logs = JSON.parse(localStorage.getItem("xmas_wheel_logs") || "[]");
+    logs.unshift({ name, prize, code, time: new Date().toLocaleTimeString() });
+    localStorage.setItem("xmas_wheel_logs", JSON.stringify(logs));
+    renderLogs();
+
+    // Show result card
+    document.getElementById("winName").textContent = name.toUpperCase();
+    document.getElementById("winAmount").textContent = "₱" + prize.toLocaleString();
+    document.getElementById("winCode").textContent = code;
+    resultBox.style.display = "block";
+
+    // Copy button
+    document.getElementById("copyBtn").onclick = () => {
+      const msg = `🎄 Christmas Cash Wheel Result!\n👤 Name: ${name}\n💰 Prize: ₱${prize.toLocaleString()}\n🔑 Claim Code: ${code}`;
+      navigator.clipboard.writeText(msg);
+      document.getElementById("copyBtn").textContent = "✅ Copied! Paste in Messenger";
+      setTimeout(() => {
+        document.getElementById("copyBtn").textContent = "📋 Copy Result for Messenger";
+      }, 2500);
+    };
+
+    // Send to Google Sheet
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, prize, code })
+    }).catch(() => {});
+  }
+
+  // Host Controls
+  document.getElementById("hostToggleBtn").addEventListener("click", () => {
+    const panel = document.getElementById("hostPanel");
+    panel.style.display = panel.style.display === "block" ? "none" : "block";
+  });
+
+  document.getElementById("verifyPinBtn").addEventListener("click", () => {
+    const val = document.getElementById("adminPinInput").value.trim();
+    if (val === ADMIN_PIN) {
+      isAdmin = true;
+      document.getElementById("pinBox").style.display = "none";
+      document.getElementById("adminActions").style.display = "block";
+      document.getElementById("mainCard").classList.add("admin-unlocked");
+      renderLogs();
+    } else {
+      alert("Incorrect Admin PIN.");
+    }
+  });
+
+  document.getElementById("unlockWheelBtn").addEventListener("click", () => {
+    localStorage.removeItem("xmas_wheel_locked");
+    playerNameInput.value = "";
+    resultBox.style.display = "none";
+    updateButtonState();
+    alert("Wheel unlocked! Ready for next player.");
+  });
+
+  document.getElementById("reloadPrizesBtn").addEventListener("click", () => {
+    loadPrizesFromSheet();
+  });
+
+  document.getElementById("clearLogsBtn").addEventListener("click", () => {
+    if (confirm("Clear all device logs and unlock wheel?")) {
+      localStorage.removeItem("xmas_wheel_logs");
+      localStorage.removeItem("xmas_wheel_locked");
+      playerNameInput.value = "";
+      resultBox.style.display = "none";
+      renderLogs();
+      updateButtonState();
+    }
+  });
+
+  // Init
+  buildWeightedSlices(prizes);
+  drawWheel();
+  renderLogs();
+  updateButtonState();
+  loadPrizesFromSheet();
+</script>
+</body>
+</html>
