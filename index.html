@@ -3,24 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Cash Wheel</title>
+<title>🎄 Christmas Cash Wheel 🎁</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  :root {
+    --red: #c62828;
+    --dark-red: #8e0000;
+    --green: #1b5e20;
+    --gold: #fbc02d;
+    --cream: #fffdf7;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
   body {
-    background: radial-gradient(circle at top, #1b4332 0%, #081c15 100%);
-    color: #fff;
+    margin: 0;
     min-height: 100vh;
+    background: radial-gradient(circle at top, #1b4d3e 0%, #0d261e 100%);
+    color: #fff;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px 14px 40px;
+    padding: 20px 14px 50px;
     overflow-x: hidden;
-    position: relative;
   }
   .snowflake {
     position: fixed;
     top: -10px;
-    color: #fff;
+    color: rgba(255,255,255,0.75);
     user-select: none;
     pointer-events: none;
     z-index: 1;
@@ -30,104 +37,85 @@
     to { transform: translateY(105vh); }
   }
   .card {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 215, 0, 0.35);
-    border-radius: 22px;
-    padding: 24px 20px;
-    max-width: 440px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     position: relative;
     z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    background: var(--cream);
+    color: #222;
+    border-radius: 24px;
+    padding: 22px 18px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+    border: 4px solid var(--gold);
+    text-align: center;
   }
   h1 {
-    font-size: 1.7rem;
-    color: #ffd166;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
-    margin-bottom: 6px;
+    margin: 0 0 6px;
+    font-size: 1.65rem;
+    color: var(--red);
+    letter-spacing: -0.5px;
   }
   .subtitle {
+    margin: 0 0 10px;
     font-size: 0.92rem;
-    color: #d8f3dc;
-    margin-bottom: 18px;
+    color: #555;
   }
   .sync-badge {
     display: inline-block;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(45, 106, 79, 0.65);
-    border: 1px solid rgba(149, 213, 178, 0.4);
-    color: #b7e4c7;
+    background: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #a5d6a7;
     margin-bottom: 14px;
+  }
+  .sync-badge.loading {
+    background: #fff8e1;
+    color: #8d6e00;
+    border-color: #ffe082;
   }
   .input-group {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 14px;
+    text-align: left;
   }
-  input[type="text"], input[type="password"] {
-    width: 100%;
-    padding: 13px 15px;
-    border-radius: 12px;
-    border: 2px solid rgba(255, 209, 102, 0.5);
-    background: rgba(0, 0, 0, 0.35);
-    color: #fff;
-    font-size: 1rem;
-    text-align: center;
-    outline: none;
-  }
-  input[type="text"]::placeholder, input[type="password"]::placeholder {
-    color: #a3b18a;
-  }
-  button {
-    cursor: pointer;
-    border: none;
-    border-radius: 12px;
+  .input-group label {
+    font-size: 0.85rem;
     font-weight: 700;
+    color: var(--green);
+  }
+  .input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid #ccc;
     font-size: 1rem;
-    padding: 13px 18px;
-    transition: transform 0.15s ease, opacity 0.15s ease;
+    outline: none;
+    transition: border-color 0.2s;
   }
-  button:active { transform: scale(0.97); }
-  button:disabled { opacity: 0.55; cursor: not-allowed; }
-  .btn-primary {
-    background: linear-gradient(135deg, #d90429, #ef233c);
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(217, 4, 41, 0.45);
-    width: 100%;
+  .input-group input:focus {
+    border-color: var(--green);
   }
-  .btn-spin {
-    background: linear-gradient(135deg, #ffb703, #fb8500);
-    color: #1d1e2c;
-    font-size: 1.15rem;
-    padding: 14px 28px;
-    border-radius: 999px;
-    box-shadow: 0 6px 20px rgba(251, 133, 0, 0.5);
-    margin-top: 14px;
-    width: 100%;
+  .input-group input:disabled {
+    background: #f0f0f0;
+    color: #666;
   }
-  .btn-copy {
-    background: #2d6a4f;
-    color: #fff;
-    width: 100%;
-    margin-top: 10px;
-    border: 1px solid #74c69d;
+  .greeting {
+    font-weight: 700;
+    color: var(--green);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    min-height: 22px;
   }
   .wheel-wrapper {
     position: relative;
-    width: 300px;
-    height: 300px;
-    margin: 12px auto;
-  }
-  canvas {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    box-shadow: 0 0 0 6px #ffd166, 0 10px 25px rgba(0,0,0,0.5);
+    width: 310px;
+    height: 310px;
+    margin: 6px auto 18px;
   }
   .pointer {
     position: absolute;
@@ -138,85 +126,150 @@
     height: 0;
     border-left: 16px solid transparent;
     border-right: 16px solid transparent;
-    border-top: 28px solid #ef233c;
-    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
+    border-top: 30px solid var(--gold);
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.4));
     z-index: 5;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 6px solid var(--gold);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    background: #fff;
+  }
+  .center-cap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff59d, var(--gold));
+    border: 3px solid var(--red);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, opacity 0.2s;
+  }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn-spin {
+    background: linear-gradient(135deg, #d32f2f, #9a0007);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(198,40,40,0.4);
+  }
+  .btn-spin:disabled {
+    background: #b0bec5;
+    box-shadow: none;
+    cursor: not-allowed;
   }
   .result-box {
     display: none;
-    margin-top: 16px;
-    background: linear-gradient(145deg, rgba(217, 4, 41, 0.25), rgba(255, 209, 102, 0.2));
-    border: 2px solid #ffd166;
-    border-radius: 16px;
+    margin-top: 18px;
     padding: 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff8e1, #ffecb3);
+    border: 2px dashed var(--red);
   }
-  .result-amount {
+  .result-box.show { display: block; animation: pop 0.35s ease; }
+  @keyframes pop {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .prize-amount {
     font-size: 2.2rem;
-    font-weight: 800;
-    color: #ffd166;
-    margin: 6px 0;
+    font-weight: 900;
+    color: var(--red);
+    margin: 4px 0;
   }
-  .claim-code {
-    display: inline-block;
-    background: rgba(0,0,0,0.45);
-    padding: 5px 12px;
-    border-radius: 8px;
-    font-family: monospace;
+  .claim-meta {
+    font-size: 0.82rem;
+    color: #444;
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+  .btn-copy {
+    background: var(--green);
+    color: #fff;
     font-size: 0.95rem;
-    color: #95d5b2;
-    margin-top: 4px;
+    padding: 11px;
   }
   .log-section {
-    margin-top: 22px;
+    margin-top: 20px;
     text-align: left;
-    border-top: 1px solid rgba(255,255,255,0.18);
-    padding-top: 14px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 12px;
   }
   .log-title {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 700;
-    color: #ffd166;
+    color: #555;
     margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  }
+  .log-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 160px;
+    overflow-y: auto;
   }
   .log-item {
-    background: rgba(0,0,0,0.28);
-    padding: 9px 12px;
-    border-radius: 10px;
-    margin-bottom: 6px;
-    font-size: 0.85rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    padding: 7px 10px;
+    background: #f7f7f7;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
   }
   .del-btn {
-    background: #d90429;
-    color: #fff;
-    padding: 4px 9px;
-    border-radius: 6px;
-    font-size: 0.78rem;
     display: none;
+    background: #e53935;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 8px;
   }
-  .admin-mode .del-btn { display: inline-block; }
+  body.admin-unlocked .del-btn { display: inline-block; }
   .host-toggle {
     margin-top: 16px;
-    font-size: 0.8rem;
-    color: rgba(255,255,255,0.55);
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 0.78rem;
     cursor: pointer;
     text-decoration: underline;
   }
-  .admin-panel {
+  .host-panel {
     display: none;
-    margin-top: 12px;
+    margin-top: 10px;
     padding: 12px;
-    background: rgba(0,0,0,0.4);
+    background: #f1f8e9;
+    border: 1px solid #c5e1a5;
     border-radius: 12px;
-    border: 1px dashed #ffd166;
+    text-align: center;
   }
-  .admin-actions {
+  .host-panel.show { display: block; }
+  .host-actions {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -224,58 +277,59 @@
   }
   .btn-small {
     padding: 9px 12px;
+    border: none;
+    border-radius: 8px;
     font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
   }
-  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
-<div class="card" id="mainCard">
-  <h1>🎄 Christmas Cash Wheel</h1>
-  <p class="subtitle" id="greetingText">Enter your name or nickname to spin for your Aguinaldo!</p>
-  <div class="sync-badge" id="syncStatus">⏳ Loading latest prizes...</div>
+<div class="card">
+  <h1>🎄 Christmas Cash Wheel 🎁</h1>
+  <p class="subtitle">Spin once to reveal your Aguinaldo!</p>
+  <div id="syncBadge" class="sync-badge loading">⏳ Syncing prizes from sheet...</div>
 
-  <div id="nameStep" class="input-group">
-    <input type="text" id="playerNameInput" placeholder="Enter your real name / nickname" maxlength="30">
-    <button class="btn-primary" id="unlockBtn">Unlock Christmas Wheel 🎁</button>
+  <div class="input-group">
+    <label for="playerName">Enter Your Name or Nickname:</label>
+    <input type="text" id="playerName" placeholder="e.g., Juan Dela Cruz" maxlength="30" autocomplete="off">
   </div>
 
-  <div id="wheelStep" class="hidden">
-    <div class="wheel-wrapper">
-      <div class="pointer"></div>
-      <canvas id="wheelCanvas" width="320" height="320"></canvas>
-    </div>
-    <button class="btn-spin" id="spinBtn">🎅 SPIN THE WHEEL!</button>
+  <div class="greeting" id="greetingText"></div>
+
+  <div class="wheel-wrapper">
+    <div class="pointer"></div>
+    <canvas id="wheelCanvas" width="500" height="500"></canvas>
+    <div class="center-cap">🎅</div>
   </div>
+
+  <button class="btn btn-spin" id="spinBtn" disabled>ENTER YOUR NAME TO SPIN</button>
 
   <div class="result-box" id="resultBox">
-    <div style="font-size:0.95rem;color:#d8f3dc;">🎉 Merry Christmas, <strong id="winName"></strong>!</div>
-    <div class="result-amount" id="winAmount">₱0</div>
-    <div style="font-size:0.8rem;color:#e9ecef;">Screenshot this card & send to Messenger GC!</div>
-    <div class="claim-code" id="winCode">CODE: XMAS-0000</div>
-    <div style="font-size:0.75rem;color:#adb5bd;margin-top:6px;" id="winTime"></div>
-    <button class="btn-copy" id="copyBtn">📋 Copy Result for Messenger</button>
+    <div style="font-weight:700; color:#1b5e20;">🎉 CONGRATULATIONS, <span id="winName"></span>!</div>
+    <div class="prize-amount" id="winPrize">₱0</div>
+    <div class="claim-meta" id="winMeta"></div>
+    <button class="btn btn-copy" id="copyBtn">📋 Copy Result for Messenger</button>
   </div>
 
-  <div class="log-section">
-    <div class="log-title">
-      <span>🏆 Winners Log (This Device)</span>
-      <span id="adminBadge" class="hidden" style="color:#ff4d6d;font-size:0.78rem;">🔓 ADMIN MODE</span>
-    </div>
-    <div id="logList"><div style="font-size:0.82rem;color:#adb5bd;">No spins yet on this device.</div></div>
+  <div class="log-section" id="logSection" style="display:none;">
+    <div class="log-title">📜 Winners Log (This Device)</div>
+    <ul class="log-list" id="logList"></ul>
   </div>
 
-  <div class="host-toggle" id="hostToggle">⚙️ Host Controls</div>
-  <div class="admin-panel" id="adminPanel">
-    <div id="pinForm">
-      <input type="password" id="adminPinInput" placeholder="Enter 4-digit Admin PIN" maxlength="4" style="margin-bottom:8px;">
-      <button class="btn-primary btn-small" id="verifyPinBtn">Unlock Admin</button>
+  <button class="host-toggle" id="hostToggle">⚙️ Host Controls</button>
+  <div class="host-panel" id="hostPanel">
+    <div id="pinPrompt">
+      <input type="password" id="pinInput" placeholder="Enter Admin PIN" maxlength="6" style="padding:7px; border-radius:8px; border:1px solid #bbb; width:130px; text-align:center;">
+      <button class="btn-small" id="pinSubmit" style="background:#1b5e20; color:#fff;">Unlock</button>
     </div>
-    <div id="adminControls" class="admin-actions hidden">
-      <button class="btn-primary btn-small" style="background:#2d6a4f;" id="unlockNextBtn">🔓 Unlock Wheel for Next Family Member</button>
-      <button class="btn-primary btn-small" style="background:#ffb703;color:#000;" id="refreshPrizesBtn">🔄 Reload Prizes from Google Sheet</button>
-      <button class="btn-primary btn-small" id="clearLogsBtn">🗑️ Clear All Device Trial Logs</button>
+    <div class="host-actions" id="hostActions" style="display:none;">
+      <div style="font-size:0.8rem; font-weight:700; color:#1b5e20;">✅ Admin Mode Active</div>
+      <button class="btn-small" id="unlockWheelBtn" style="background:#0288d1; color:#fff;">🔓 Unlock Wheel for Next Spin</button>
+      <button class="btn-small" id="reloadPrizesBtn" style="background:#f57c00; color:#fff;">🔄 Reload Prizes from Sheet</button>
+      <button class="btn-small" id="clearLogsBtn" style="background:#d32f2f; color:#fff;">🗑️ Clear Trial Logs & Reset</button>
     </div>
   </div>
 </div>
@@ -283,199 +337,179 @@
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxzdM0K_8WZj0MWNkwbtSihGiyWJBSFLkobIbjV_s4tIfxnJkCS30b0UpI4IO3h_gV/exec";
   const ADMIN_PIN = "1225";
+  const STORAGE_LOCK_KEY = "xmas_wheel_locked_v3";
+  const STORAGE_LOG_KEY = "xmas_wheel_logs_v3";
 
-  let prizes = [500, 600, 700, 800, 900, 1000, 1200, 1500];
-  const sliceColors = ["#d90429", "#2d6a4f", "#ffb703", "#1d3557", "#e63946", "#40916c", "#fb8500", "#2b2d42", "#9b2226", "#005f73", "#ca6702", "#3a5a40"];
+  let prizes = [100, 150, 310, 650, 730, 850, 900, 1000];
+  let slices = [];
+  let currentAngle = 0;
+  let isSpinning = false;
+  let lastResultText = "";
+
+  const SLICE_COLORS = [
+    "#c62828", "#1b5e20", "#d84315", "#2e7d32",
+    "#ad1457", "#00695c", "#b71c1c", "#1565c0",
+    "#6a1b9a", "#283593", "#ef6c00", "#00838f"
+  ];
 
   const canvas = document.getElementById("wheelCanvas");
   const ctx = canvas.getContext("2d");
-  let currentAngle = 0;
-  let isSpinning = false;
-  let currentPlayer = "";
-  let isAdmin = false;
+  const nameInput = document.getElementById("playerName");
+  const greetingText = document.getElementById("greetingText");
+  const spinBtn = document.getElementById("spinBtn");
+  const resultBox = document.getElementById("resultBox");
+  const syncBadge = document.getElementById("syncBadge");
 
   // Snowflakes
-  for (let i = 0; i < 24; i++) {
-    const flake = document.createElement("div");
-    flake.className = "snowflake";
-    flake.textContent = "❄";
-    flake.style.left = Math.random() * 100 + "vw";
-    flake.style.fontSize = (Math.random() * 12 + 10) + "px";
-    flake.style.opacity = Math.random() * 0.7 + 0.3;
-    flake.style.animationDuration = (Math.random() * 6 + 5) + "s";
-    flake.style.animationDelay = (Math.random() * 5) + "s";
-    document.body.appendChild(flake);
+  for (let i = 0; i < 22; i++) {
+    const sf = document.createElement("div");
+    sf.className = "snowflake";
+    sf.textContent = "❄";
+    sf.style.left = Math.random() * 100 + "vw";
+    sf.style.fontSize = (10 + Math.random() * 14) + "px";
+    sf.style.animationDuration = (5 + Math.random() * 7) + "s";
+    sf.style.animationDelay = (Math.random() * 5) + "s";
+    document.body.appendChild(sf);
   }
 
-  function formatPeso(num) {
-    return "₱" + Number(num).toLocaleString("en-PH");
+  // Compute proportional weights so smaller amounts get wider slices and huge amounts get narrower slices
+  function buildWeightedSlices(amountList) {
+    const clean = amountList.map(Number).filter(n => !isNaN(n) && n > 0);
+    const minVal = Math.min(...clean);
+    const maxVal = Math.max(...clean);
+
+    // Inverse scaling: smallest amount gets weight ~3.2x, largest gets weight 1.0x
+    const rawWeights = clean.map(val => {
+      if (maxVal === minVal) return 1;
+      const ratio = (maxVal - val) / (maxVal - minVal); // 1 for min, 0 for max
+      return 1 + Math.pow(ratio, 1.35) * 2.4;
+    });
+
+    const totalWeight = rawWeights.reduce((a, b) => a + b, 0);
+    let startAngle = 0;
+
+    return clean.map((amount, idx) => {
+      const arc = (rawWeights[idx] / totalWeight) * Math.PI * 2;
+      const slice = {
+        amount,
+        startAngle,
+        endAngle: startAngle + arc,
+        arc,
+        color: SLICE_COLORS[idx % SLICE_COLORS.length],
+        isBig: amount === maxVal && maxVal > minVal
+      };
+      startAngle += arc;
+      return slice;
+    });
   }
 
   function drawWheel() {
-    const numSlices = prizes.length;
-    const arc = (2 * Math.PI) / numSlices;
     const cx = canvas.width / 2;
     const cy = canvas.height / 2;
-    const radius = cx - 6;
-
+    const radius = cx - 4;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    for (let i = 0; i < numSlices; i++) {
-      const angle = currentAngle + i * arc;
+    slices.forEach((s) => {
+      const a0 = s.startAngle + currentAngle;
+      const a1 = s.endAngle + currentAngle;
+
       ctx.beginPath();
-      ctx.fillStyle = sliceColors[i % sliceColors.length];
       ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, radius, angle, angle + arc);
-      ctx.lineTo(cx, cy);
+      ctx.arc(cx, cy, radius, a0, a1);
+      ctx.closePath();
+      ctx.fillStyle = s.isBig ? "#d4af37" : s.color;
       ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "#ffd166";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#fff8e1";
       ctx.stroke();
 
+      // Label
       ctx.save();
+      const midAngle = (a0 + a1) / 2;
       ctx.translate(cx, cy);
-      ctx.rotate(angle + arc / 2);
+      ctx.rotate(midAngle);
       ctx.textAlign = "right";
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 17px Segoe UI, sans-serif";
-      ctx.shadowColor = "rgba(0,0,0,0.7)";
-      ctx.shadowBlur = 4;
-      ctx.fillText(formatPeso(prizes[i]), radius - 16, 6);
-      ctx.restore();
-    }
+      ctx.fillStyle = s.isBig ? "#7f0000" : "#ffffff";
 
-    ctx.beginPath();
-    ctx.arc(cx, cy, 24, 0, 2 * Math.PI);
-    ctx.fillStyle = "#ffd166";
-    ctx.fill();
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = "#d90429";
-    ctx.stroke();
+      // Scale font slightly if slice is narrow
+      const deg = (s.arc * 180) / Math.PI;
+      const fontSize = deg < 22 ? 19 : deg < 32 ? 23 : 27;
+      ctx.font = `900 ${fontSize}px 'Segoe UI', sans-serif`;
+      ctx.fillText("₱" + s.amount.toLocaleString(), radius - 22, fontSize / 3);
+      ctx.restore();
+    });
   }
 
-  async function fetchLivePrizes() {
-    const badge = document.getElementById("syncStatus");
-    badge.textContent = "⏳ Syncing prizes from Google Sheet...";
+  async function fetchPrizesFromSheet() {
+    syncBadge.className = "sync-badge loading";
+    syncBadge.textContent = "⏳ Syncing prizes from sheet...";
     try {
       const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
-      const data = await res.json();
-      if (data && Array.isArray(data.prizes) && data.prizes.length >= 2) {
-        prizes = data.prizes.map(Number);
-        badge.textContent = "✅ Live Prizes Synced (" + formatPeso(Math.min(...prizes)) + " – " + formatPeso(Math.max(...prizes)) + ")";
-      } else {
-        badge.textContent = "🎄 Ready (" + formatPeso(Math.min(...prizes)) + " – " + formatPeso(Math.max(...prizes)) + ")";
+      const json = await res.json();
+      if (json && Array.isArray(json.prizes) && json.prizes.length >= 2) {
+        prizes = json.prizes.map(Number).filter(n => !isNaN(n) && n > 0);
       }
+      const minP = Math.min(...prizes).toLocaleString();
+      const maxP = Math.max(...prizes).toLocaleString();
+      syncBadge.className = "sync-badge";
+      syncBadge.textContent = `✅ Live Prizes Synced (₱${minP} – ₱${maxP})`;
     } catch (err) {
-      badge.textContent = "🎄 Ready (" + formatPeso(Math.min(...prizes)) + " – " + formatPeso(Math.max(...prizes)) + ")";
+      const minP = Math.min(...prizes).toLocaleString();
+      const maxP = Math.max(...prizes).toLocaleString();
+      syncBadge.className = "sync-badge";
+      syncBadge.textContent = `🎄 Ready (₱${minP} – ₱${maxP})`;
     }
+    slices = buildWeightedSlices(prizes);
     drawWheel();
   }
 
-  function getLogs() {
-    try {
-      return JSON.parse(localStorage.getItem("xmas_wheel_logs_v3") || "[]");
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function saveLogs(logs) {
-    localStorage.setItem("xmas_wheel_logs_v3", JSON.stringify(logs));
-    renderLogs();
-  }
-
-  function renderLogs() {
-    const logs = getLogs();
-    const list = document.getElementById("logList");
-    if (!logs.length) {
-      list.innerHTML = '<div style="font-size:0.82rem;color:#adb5bd;">No spins yet on this device.</div>';
+  function updateButtonState() {
+    if (localStorage.getItem(STORAGE_LOCK_KEY) === "true") {
+      spinBtn.disabled = true;
+      spinBtn.textContent = "✅ ALREADY SPUN ON THIS DEVICE";
+      nameInput.disabled = true;
       return;
     }
-    list.innerHTML = logs.map((item, idx) => `
-      <div class="log-item">
-        <div>
-          <strong>${escapeHtml(item.name)}</strong> won <span style="color:#ffd166;font-weight:700;">${escapeHtml(item.prize)}</span><br>
-          <span style="font-size:0.74rem;color:#adb5bd;">${escapeHtml(item.code)} • ${escapeHtml(item.time)}</span>
-        </div>
-        <button class="del-btn" onclick="deleteLog(${idx})">✕</button>
-      </div>
-    `).join("");
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  }
-
-  window.deleteLog = function(index) {
-    if (!isAdmin) return;
-    const logs = getLogs();
-    logs.splice(index, 1);
-    saveLogs(logs);
-    if (logs.length === 0) {
-      localStorage.removeItem("xmas_wheel_locked_v3");
-      resetToNameScreen();
-    }
-  };
-
-  function showLockedResult(record) {
-    document.getElementById("nameStep").classList.add("hidden");
-    document.getElementById("wheelStep").classList.add("hidden");
-    document.getElementById("greetingText").textContent = "Your spin has been recorded!";
-    document.getElementById("winName").textContent = record.name;
-    document.getElementById("winAmount").textContent = record.prize;
-    document.getElementById("winCode").textContent = "CODE: " + record.code;
-    document.getElementById("winTime").textContent = record.time;
-    document.getElementById("resultBox").style.display = "block";
-  }
-
-  function resetToNameScreen() {
-    document.getElementById("resultBox").style.display = "none";
-    document.getElementById("wheelStep").classList.add("hidden");
-    document.getElementById("nameStep").classList.remove("hidden");
-    document.getElementById("playerNameInput").value = "";
-    document.getElementById("spinBtn").disabled = false;
-    document.getElementById("greetingText").textContent = "Enter your name or nickname to spin for your Aguinaldo!";
-  }
-
-  function checkExistingLock() {
-    const locked = localStorage.getItem("xmas_wheel_locked_v3");
-    if (locked) {
-      try {
-        showLockedResult(JSON.parse(locked));
-      } catch (e) {}
+    nameInput.disabled = false;
+    const val = nameInput.value.trim();
+    if (val.length > 0) {
+      greetingText.textContent = `🎅 Merry Christmas, ${val}!`;
+      spinBtn.disabled = false;
+      spinBtn.textContent = "🎄 SPIN THE WHEEL!";
+    } else {
+      greetingText.textContent = "";
+      spinBtn.disabled = true;
+      spinBtn.textContent = "ENTER YOUR NAME TO SPIN";
     }
   }
 
-  document.getElementById("unlockBtn").addEventListener("click", () => {
-    const val = document.getElementById("playerNameInput").value.trim();
-    if (!val) {
-      alert("Please enter your name or nickname first!");
-      return;
-    }
-    currentPlayer = val;
-    document.getElementById("greetingText").textContent = "🎄 Good luck, " + currentPlayer + "! Tap SPIN below:";
-    document.getElementById("nameStep").classList.add("hidden");
-    document.getElementById("wheelStep").classList.remove("hidden");
-    drawWheel();
-  });
+  nameInput.addEventListener("input", updateButtonState);
 
-  document.getElementById("spinBtn").addEventListener("click", () => {
-    if (isSpinning) return;
+  function getSliceAtPointer(finalAngle) {
+    // Pointer is at top (-PI/2 or 1.5*PI)
+    const pointerAngle = (1.5 * Math.PI - (finalAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    for (let s of slices) {
+      if (pointerAngle >= s.startAngle && pointerAngle < s.endAngle) {
+        return s;
+      }
+    }
+    return slices[slices.length - 1];
+  }
+
+  spinBtn.addEventListener("click", () => {
+    const playerName = nameInput.value.trim();
+    if (!playerName || isSpinning) return;
+    if (localStorage.getItem(STORAGE_LOCK_KEY) === "true") return;
+
     isSpinning = true;
-    document.getElementById("spinBtn").disabled = true;
+    spinBtn.disabled = true;
+    nameInput.disabled = true;
+    spinBtn.textContent = "🎡 SPINNING...";
 
-    const numSlices = prizes.length;
-    const arc = (2 * Math.PI) / numSlices;
-    const winIndex = Math.floor(Math.random() * numSlices);
-
-    // Pointer is at -Math.PI / 2 (top)
-    const sliceCenter = winIndex * arc + arc / 2;
-    const targetRotation = (Math.PI * 1.5) - sliceCenter;
     const extraSpins = (6 + Math.floor(Math.random() * 4)) * 2 * Math.PI;
-    const finalAngle = extraSpins + targetRotation;
-
-    const startAngle = currentAngle % (2 * Math.PI);
-    const totalDelta = finalAngle - startAngle;
+    const randomOffset = Math.random() * 2 * Math.PI;
+    const targetAngle = currentAngle + extraSpins + randomOffset;
+    const startAngle = currentAngle;
     const duration = 4500;
     const startTime = performance.now();
 
@@ -483,94 +517,133 @@
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
       const easeOut = 1 - Math.pow(1 - progress, 4);
-      currentAngle = startAngle + totalDelta * easeOut;
+      currentAngle = startAngle + (targetAngle - startAngle) * easeOut;
       drawWheel();
 
       if (progress < 1) {
         requestAnimationFrame(animate);
       } else {
         isSpinning = false;
-        finishSpin(prizes[winIndex]);
+        const winningSlice = getSliceAtPointer(currentAngle);
+        finalizeWin(playerName, winningSlice.amount);
       }
     }
     requestAnimationFrame(animate);
   });
 
-  function finishSpin(wonValue) {
-    const prizeText = formatPeso(wonValue);
+  function finalizeWin(name, amount) {
+    localStorage.setItem(STORAGE_LOCK_KEY, "true");
+    updateButtonState();
+
     const code = "XMAS-" + Math.random().toString(36).substring(2, 6).toUpperCase();
-    const timeStr = new Date().toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" });
+    const nowStr = new Date().toLocaleString("en-PH", {
+      month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+    });
 
-    const record = { name: currentPlayer, prize: prizeText, code: code, time: timeStr };
+    document.getElementById("winName").textContent = name;
+    document.getElementById("winPrize").textContent = "₱" + amount.toLocaleString();
+    document.getElementById("winMeta").innerHTML =
+      `Claim Code: <strong>${code}</strong> • ${nowStr}<br>Screenshot or copy below and send to Messenger GC!`;
+    resultBox.classList.add("show");
 
-    localStorage.setItem("xmas_wheel_locked_v3", JSON.stringify(record));
-    const logs = getLogs();
-    logs.unshift(record);
-    saveLogs(logs);
-    showLockedResult(record);
+    lastResultText = `🎄 Christmas Cash Wheel Result 🎁\nName: ${name}\nPrize: ₱${amount.toLocaleString()}\nClaim Code: ${code}\nTime: ${nowStr}`;
+
+    // Save locally
+    const logs = JSON.parse(localStorage.getItem(STORAGE_LOG_KEY) || "[]");
+    logs.unshift({ name, amount, code, time: nowStr });
+    localStorage.setItem(STORAGE_LOG_KEY, JSON.stringify(logs));
+    renderLogs();
 
     // Send to Google Sheet
     fetch(SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ name: currentPlayer, prize: prizeText, code: code })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, prize: "₱" + amount, code })
     }).catch(() => {});
   }
 
   document.getElementById("copyBtn").addEventListener("click", () => {
-    const name = document.getElementById("winName").textContent;
-    const prize = document.getElementById("winAmount").textContent;
-    const code = document.getElementById("winCode").textContent;
-    const time = document.getElementById("winTime").textContent;
-    const msg = `🎄 Christmas Cash Wheel Result 🎁\nName: ${name}\nPrize: ${prize}\n${code}\nTime: ${time}`;
-    navigator.clipboard.writeText(msg).then(() => {
+    navigator.clipboard.writeText(lastResultText).then(() => {
       const btn = document.getElementById("copyBtn");
       btn.textContent = "✅ Copied! Paste in Messenger GC";
       setTimeout(() => { btn.textContent = "📋 Copy Result for Messenger"; }, 2500);
     });
   });
 
-  // Host Controls
+  function renderLogs() {
+    const logs = JSON.parse(localStorage.getItem(STORAGE_LOG_KEY) || "[]");
+    const logSection = document.getElementById("logSection");
+    const logList = document.getElementById("logList");
+    if (logs.length === 0) {
+      logSection.style.display = "none";
+      return;
+    }
+    logSection.style.display = "block";
+    logList.innerHTML = "";
+    logs.forEach((item, idx) => {
+      const li = document.createElement("li");
+      li.className = "log-item";
+      li.innerHTML = `
+        <span><strong>${item.name}</strong> — ₱${Number(item.amount).toLocaleString()} <small style="color:#777;">(${item.code})</small></span>
+        <button class="del-btn" onclick="deleteLog(${idx})">✕</button>
+      `;
+      logList.appendChild(li);
+    });
+  }
+
+  window.deleteLog = function(idx) {
+    const logs = JSON.parse(localStorage.getItem(STORAGE_LOG_KEY) || "[]");
+    logs.splice(idx, 1);
+    localStorage.setItem(STORAGE_LOG_KEY, JSON.stringify(logs));
+    renderLogs();
+  };
+
+  // Host controls
   document.getElementById("hostToggle").addEventListener("click", () => {
-    const panel = document.getElementById("adminPanel");
-    panel.style.display = panel.style.display === "block" ? "none" : "block";
+    document.getElementById("hostPanel").classList.toggle("show");
   });
 
-  document.getElementById("verifyPinBtn").addEventListener("click", () => {
-    const pin = document.getElementById("adminPinInput").value.trim();
-    if (pin === ADMIN_PIN) {
-      isAdmin = true;
-      document.getElementById("mainCard").classList.add("admin-mode");
-      document.getElementById("adminBadge").classList.remove("hidden");
-      document.getElementById("pinForm").classList.add("hidden");
-      document.getElementById("adminControls").classList.remove("hidden");
-      renderLogs();
+  document.getElementById("pinSubmit").addEventListener("click", () => {
+    const entered = document.getElementById("pinInput").value.trim();
+    if (entered === ADMIN_PIN) {
+      document.getElementById("pinPrompt").style.display = "none";
+      document.getElementById("hostActions").style.display = "flex";
+      document.body.classList.add("admin-unlocked");
     } else {
-      alert("Incorrect Admin PIN.");
+      alert("Incorrect PIN.");
     }
   });
 
-  document.getElementById("unlockNextBtn").addEventListener("click", () => {
-    localStorage.removeItem("xmas_wheel_locked_v3");
-    resetToNameScreen();
+  document.getElementById("unlockWheelBtn").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_LOCK_KEY);
+    resultBox.classList.remove("show");
+    nameInput.disabled = false;
+    nameInput.value = "";
+    updateButtonState();
+    nameInput.focus();
   });
 
-  document.getElementById("refreshPrizesBtn").addEventListener("click", () => {
-    fetchLivePrizes();
+  document.getElementById("reloadPrizesBtn").addEventListener("click", () => {
+    fetchPrizesFromSheet();
   });
 
   document.getElementById("clearLogsBtn").addEventListener("click", () => {
-    localStorage.removeItem("xmas_wheel_logs_v3");
-    localStorage.removeItem("xmas_wheel_locked_v3");
+    localStorage.removeItem(STORAGE_LOG_KEY);
+    localStorage.removeItem(STORAGE_LOCK_KEY);
+    resultBox.classList.remove("show");
+    nameInput.disabled = false;
+    nameInput.value = "";
     renderLogs();
-    resetToNameScreen();
+    updateButtonState();
   });
 
+  // Init
+  slices = buildWeightedSlices(prizes);
   drawWheel();
   renderLogs();
-  checkExistingLock();
-  fetchLivePrizes();
+  updateButtonState();
+  fetchPrizesFromSheet();
 </script>
 </body>
 </html>
