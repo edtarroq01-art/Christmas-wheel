@@ -455,41 +455,48 @@
       }
       return interleaved;
     }
+function buildWeightedSlices(values) {
+  const cleaned = values
+    .map(value => {
+      if (typeof value === "number") return value;
 
-    function buildWeightedSlices(values) {
-      const arranged = spreadPrizesEvenly(values);
-      const minVal = Math.min(...arranged);
-      const maxVal = Math.max(...arranged);
+      const text = String(value).trim();
+      const numeric = Number(text.replace(/[₱,\s]/g, ""));
 
-      // Gentle inverse weight with floor so big amounts are ~half width of smallest amount, readable & balanced
-      const rawWeights = arranged.map(v => {
-        if (maxVal === minVal) return 1;
-        const ratio = (maxVal - v) / (maxVal - minVal); // 0 for max, 1 for min
-        return 0.45 + 0.55 * Math.pow(ratio, 1.15);
-      });
+      return text !== "" && !isNaN(numeric) && numeric > 0
+        ? numeric
+        : text;
+    })
+    .filter(value => {
+      if (typeof value === "number") {
+        return Number.isFinite(value) && value > 0;
+      }
+      return String(value).trim() !== "";
+    });
 
-      const totalWeight = rawWeights.reduce((acc, w) => acc + w, 0);
-      let cursor = 0;
-      slices = arranged.map((amount, idx) => {
-        const arc = (rawWeights[idx] / totalWeight) * Math.PI * 2;
-        const slice = {
-          amount,
-          color: SLICE_COLORS[idx % SLICE_COLORS.length],
-          startOffset: cursor,
-          endOffset: cursor + arc,
-          arc
-        };
-        cursor += arc;
-        return slice;
-      });
+  rawPrizes = cleaned;
 
-      const fmtMin = "₱" + minVal.toLocaleString();
-      const fmtMax = "₱" + maxVal.toLocaleString();
-      syncBadge.classList.remove("loading");
-      syncBadge.textContent = `✅ Balanced Prizes Synced (${fmtMin} – ${fmtMax})`;
-      drawWheel();
-    }
+  const arc = (Math.PI * 2) / rawPrizes.length;
+  let cursor = 0;
 
+  slices = rawPrizes.map((prize, idx) => {
+    const slice = {
+      amount: prize,
+      color: SLICE_COLORS[idx % SLICE_COLORS.length],
+      startOffset: cursor,
+      endOffset: cursor + arc,
+      arc: arc
+    };
+
+    cursor += arc;
+    return slice;
+  });
+
+  syncBadge.classList.remove("loading");
+  syncBadge.textContent = `✅ ${rawPrizes.length} Prize Slots Synced`;
+
+  drawWheel();
+}
     function drawWheel() {
       const cx = canvas.width / 2;
       const cy = canvas.height / 2;
@@ -530,7 +537,11 @@
 
         const fontSize = slice.arc < 0.48 ? 20 : 24;
         ctx.font = `800 ${fontSize}px 'Segoe UI', sans-serif`;
-        ctx.fillText("₱" + slice.amount.toLocaleString(), radius - 22, fontSize * 0.35);
+        const label = typeof slice.amount === "number"
+  ? "₱" + slice.amount.toLocaleString()
+  : String(slice.amount);
+
+ctx.fillText(label, radius - 22, fontSize * 0.35);
         ctx.restore();
       });
 
@@ -551,7 +562,7 @@
         const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
         const json = await res.json();
         if (json && Array.isArray(json.prizes) && json.prizes.length >= 2) {
-          rawPrizes = json.prizes.map(Number).filter(n => !isNaN(n) && n > 0);
+          rawPrizes = json.prizes.filter(v => String(v).trim() !== "");
         }
         buildWeightedSlices(rawPrizes);
         if (showToast) setAdminStatus("✅ Reloaded latest prizes from Google Sheet!");
@@ -633,7 +644,9 @@
         const li = document.createElement("li");
         li.className = "log-item";
         li.innerHTML = `
-          <span><strong>${escapeHtml(entry.name)}</strong> — ₱${Number(entry.amount).toLocaleString()} <small style="color:#9ca3af;">(${entry.code})</small></span>
+          <span><strong>${escapeHtml(entry.name)}</strong> — ${typeof entry.amount === "number"
+  ? "₱" + entry.amount.toLocaleString()
+  : escapeHtml(String(entry.amount))} <small style="color:#9ca3af;">(${entry.code})</small></span>
           <button class="delete-entry-btn" data-index="${index}" title="Delete entry">✕</button>
         `;
         logList.appendChild(li);
@@ -659,14 +672,16 @@
 
     function showResultCard(record) {
       resultWinner.textContent = `🎉 Merry Christmas, ${record.name}!`;
-      resultAmount.textContent = `₱${Number(record.amount).toLocaleString()}`;
+      resultAmount.textContent = typeof record.amount === "number"
+  ? `₱${record.amount.toLocaleString()}`
+  : String(record.amount);
       resultMeta.innerHTML = `Claim Code: <strong>${record.code}</strong><br/>Time: ${record.time}<br/>📸 Screenshot or copy below and send to our Messenger GC!`;
       resultBox.style.display = "block";
 
       copyBtn.onclick = () => {
         const msg = `🎄 Christmas Cash Wheel Result 🎄
 Name: ${record.name}
-Prize: ₱${Number(record.amount).toLocaleString()}
+Prize: ${typeof record.amount === "number" ? "₱" + record.amount.toLocaleString() : String(record.amount)}
 Claim Code: ${record.code}
 Time: ${record.time}`;
         navigator.clipboard.writeText(msg).then(() => {
@@ -686,7 +701,9 @@ Time: ${record.time}`;
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name: record.name,
-            prize: "₱" + Number(record.amount).toLocaleString(),
+            prize: typeof record.amount === "number"
+  ? "₱" + record.amount.toLocaleString()
+  : String(record.amount),
             code: record.code
           })
         });
